@@ -117,6 +117,8 @@ await check("V3-C1", "Create wizard defaults the toggle to on", async () => {
 
 await check("V3-C2", 'Review step shows "No" after turning the toggle off', async () => {
   await dialog.getByRole("button", { name: "Continue" }).click();
+  // The destination toggle has the same title as the review label, so wait for it to unmount first.
+  await page.locator("#should-expand-variable-references").waitFor({ state: "detached" });
   const reviewLabel = dialog.getByText("Expand Variable References", { exact: true });
   for (let i = 0; i < 6 && !(await reviewLabel.isVisible().catch(() => false)); i++) {
     if (await dialog.getByText("Give this sync a name").isVisible().catch(() => false)) {
