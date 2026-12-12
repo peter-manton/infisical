@@ -32,6 +32,7 @@ infisical/
 ├── wasm/                  # Rust crates compiled to WASM for the frontend (see wasm/<crate>/AGENTS.md)
 ├── e2e/                   # External Playwright suite — gates prod deploys against gamma (see e2e/AGENTS.md)
 ├── tests/                 # Go blackbox suite — real containers, HTTP only (see tests/AGENTS.md)
+├── manual-tests/          # Hand-run checks against local Infisical and real external services, never run in CI (see manual-tests/README.md)
 ├── docs/                  # Documentation site (Mintlify-based)
 ├── upgrade-impact/        # Self-hosted upgrade notes: per-PR fragments and the release aggregator
 ├── build-versions.env            # Versions pinned across several Dockerfiles (see Dependency Policy)

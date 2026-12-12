@@ -1,0 +1,17 @@
+{
+  "name": "manual-test-gitlab-variable-expansion",
+  "private": true,
+  "type": "module",
+  "description": "Manual end-to-end checks for the GitLab sync variable expansion toggle against a local Infisical and a real GitLab project",
+  "scripts": {
+    "setup": "node setup.mjs",
+    "test:api": "node api-tests.mjs",
+    "test:ui:v3": "node ui-v3-tests.mjs",
+    "test:ui:v4": "node ui-v4-tests.mjs",
+    "test:pipeline": "node pipeline-tests.mjs",
+    "test": "node api-tests.mjs && node ui-v3-tests.mjs && node ui-v4-tests.mjs && node pipeline-tests.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.65.2"
+  }
+}
